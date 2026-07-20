@@ -19,8 +19,11 @@ export function profileDir(name: string): string {
 
 export function listProfiles(): string[] {
   if (!existsSync(DATA_DIR)) return [];
-  return readdirSync(DATA_DIR)
-    .filter((n) => statSync(join(DATA_DIR, n)).isDirectory())
+  // Dirent.isDirectory() doesn't follow symlinks (unlike statSync), so a
+  // profile dir that's a symlink needs an explicit re-stat to still count.
+  return readdirSync(DATA_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() || (d.isSymbolicLink() && statSync(join(DATA_DIR, d.name)).isDirectory()))
+    .map((d) => d.name)
     .sort();
 }
 

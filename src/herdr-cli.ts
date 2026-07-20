@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as TOML from "smol-toml";
 
-export const HEADER = buildHeader();
+const HEADER = buildHeader();
 function buildHeader(): string {
   let name = "claude-profile";
   let version = "";

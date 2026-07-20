@@ -133,24 +133,18 @@ async function deleteFlow(): Promise<void> {
   }
 }
 
+const ACTION_HANDLERS: Record<string, () => void | Promise<void>> = {
+  status: printStatus,
+  switch_pane: switchPane,
+  new_workspace: newWorkspaceAs,
+  new_tab: newTabAs,
+  create: createProfileFlow,
+  set_default: setDefaultFlow,
+  delete: deleteFlow,
+};
+
 async function run(action: string): Promise<void> {
-  switch (action) {
-    case "status":
-      printStatus();
-      return;
-    case "switch_pane":
-      return switchPane();
-    case "new_workspace":
-      return newWorkspaceAs();
-    case "new_tab":
-      return newTabAs();
-    case "create":
-      return createProfileFlow();
-    case "set_default":
-      return setDefaultFlow();
-    case "delete":
-      return deleteFlow();
-  }
+  await ACTION_HANDLERS[action]?.();
 }
 
 async function main() {
