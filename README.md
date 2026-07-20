@@ -4,6 +4,13 @@
 (`~/.local/share/claude-profiles/<name>`, selected via `CLAUDE_CONFIG_DIR`)
 from inside [herdr](https://herdr.dev) without dropping to a shell.
 
+## Requirements
+
+- [herdr](https://herdr.dev) >= 0.7.0
+- Node.js (for the palette pane and build step)
+- `~/.local/bin/claude-profile` — the underlying CLI this plugin wraps for
+  `create` / `default` / `delete` operations
+
 ## Install
 
 ```sh
@@ -36,3 +43,25 @@ Opens an overlay palette with:
 
 See `docs/superpowers/specs/2026-07-20-claude-profile-plugin-design.md` for
 the full design.
+
+## Project structure
+
+```
+herdr-plugin.toml    Plugin manifest: pane, action, and build config
+open_palette.sh       Entrypoint invoked by the open_palette action
+src/palette.ts        Overlay palette UI (inquirer-based)
+src/profiles.ts        Profile listing/create/default/delete
+src/herdr-cli.ts      herdr JSON-RPC helpers and plugin context readers
+```
+
+## Development
+
+```sh
+npm ci
+node src/palette.ts
+```
+
+Running `src/palette.ts` directly outside herdr will fail on the herdr calls
+that expect `HERDR_SOCKET_PATH` / `HERDR_PLUGIN_CONTEXT_JSON` to be set —
+easiest to iterate is `herdr plugin link` against this directory and trigger
+the palette from a running herdr session.
